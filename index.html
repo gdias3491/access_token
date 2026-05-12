@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Untitled Document.md</title>
+  
+</head>
+<body id="preview">
+<p class="has-line-data" data-line-start="0" data-line-end="1">No console do DevTools você consegue recuperar esse <code>access_token</code> diretamente do <code>localStorage</code>.</p>
+<p class="has-line-data" data-line-start="2" data-line-end="3">Use no Console:</p>
+<pre><code class="has-line-data language-javascript" data-line-start="5" data-line-end="8"><span class="hljs-title class_">Object</span>.<span class="hljs-title function_">entries</span>(<span class="hljs-variable language_">localStorage</span>)
+  .<span class="hljs-title function_">find</span>(<span class="hljs-function">(<span class="hljs-params">[k]</span>) =&gt;</span> k.<span class="hljs-title function_">includes</span>(<span class="hljs-string">&#x27;oidc.user&#x27;</span>))
+</code></pre>
+<p class="has-line-data" data-line-start="9" data-line-end="10">Isso retorna a chave e o valor completo.</p>
+<p class="has-line-data" data-line-start="11" data-line-end="12">Para pegar apenas o token:</p>
+<pre><code class="has-line-data language-javascript" data-line-start="14" data-line-end="21"><span class="hljs-keyword">const</span> item = <span class="hljs-title class_">Object</span>.<span class="hljs-title function_">entries</span>(<span class="hljs-variable language_">localStorage</span>)
+  .<span class="hljs-title function_">find</span>(<span class="hljs-function">(<span class="hljs-params">[k]</span>) =&gt;</span> k.<span class="hljs-title function_">includes</span>(<span class="hljs-string">&#x27;oidc.user&#x27;</span>));
+
+<span class="hljs-keyword">const</span> data = <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">parse</span>(item[<span class="hljs-number">1</span>]);
+
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(data.<span class="hljs-property">access_token</span>);
+</code></pre>
+<p class="has-line-data" data-line-start="22" data-line-end="23">Ou em uma linha:</p>
+<pre><code class="has-line-data language-javascript" data-line-start="25" data-line-end="30"><span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">parse</span>(
+  <span class="hljs-title class_">Object</span>.<span class="hljs-title function_">entries</span>(<span class="hljs-variable language_">localStorage</span>)
+    .<span class="hljs-title function_">find</span>(<span class="hljs-function">(<span class="hljs-params">[k]</span>) =&gt;</span> k.<span class="hljs-title function_">includes</span>(<span class="hljs-string">&#x27;oidc.user&#x27;</span>))[<span class="hljs-number">1</span>]
+).<span class="hljs-property">access_token</span>
+</code></pre>
+<p class="has-line-data" data-line-start="31" data-line-end="32">Se quiser copiar automaticamente:</p>
+<pre><code class="has-line-data language-javascript" data-line-start="34" data-line-end="41"><span class="hljs-title function_">copy</span>(
+  <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">parse</span>(
+    <span class="hljs-title class_">Object</span>.<span class="hljs-title function_">entries</span>(<span class="hljs-variable language_">localStorage</span>)
+      .<span class="hljs-title function_">find</span>(<span class="hljs-function">(<span class="hljs-params">[k]</span>) =&gt;</span> k.<span class="hljs-title function_">includes</span>(<span class="hljs-string">&#x27;oidc.user&#x27;</span>))[<span class="hljs-number">1</span>]
+  ).<span class="hljs-property">access_token</span>
+)
+</code></pre>
+<p class="has-line-data" data-line-start="42" data-line-end="43">Isso coloca o token na área de transferência do navegador.</p>
+
+</body>
+</html>
